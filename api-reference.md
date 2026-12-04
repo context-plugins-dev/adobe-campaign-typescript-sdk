@@ -316,7 +316,9 @@ Writes a collection of data records to a Campaign schema in a single call. Each 
 
 ```ts
 try {
-  await client.dataManagement.sessionWriteCollection({ soapAction: SoapAction1.XtkSessionWriteCollection });
+  await client.dataManagement.sessionWriteCollection({
+    soapAction: SoapActionSessionWriteCollection.XtkSessionWriteCollection,
+  });
 } catch (err) {
   // TODO: Handle 'err' of type DataManagement.SessionWriteCollectionError, discriminated with 'err.payload.kind'
 }
@@ -332,7 +334,7 @@ try {
 
 ```ts
 const result = await client.dataManagement
-  .sessionWriteCollection({ soapAction: SoapAction1.XtkSessionWriteCollection })
+  .sessionWriteCollection({ soapAction: SoapActionSessionWriteCollection.XtkSessionWriteCollection })
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
@@ -352,7 +354,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>soapAction</code> | <code>[SoapAction1](src/models/soap-action1.ts)</code> | - |
+| <code>soapAction</code> | <code>[SoapActionSessionWriteCollection](src/models/soap-action-session-write-collection.ts)</code> | - |
 
 </dd>
 </dl>
@@ -502,9 +504,7 @@ Submits a delivery for processing. The delivery must be in a valid state for sub
 
 ```ts
 try {
-  await client.delivery.submitDelivery({
-    soapAction: SoapAction1AdobeCampaignClassicDeliveryApi.NmsDeliverySubmitDelivery,
-  });
+  await client.delivery.submitDelivery({ soapAction: SoapActionSubmitDelivery.NmsDeliverySubmitDelivery });
 } catch (err) {
   // TODO: Handle 'err' of type Delivery.SubmitDeliveryError, discriminated with 'err.payload.kind'
 }
@@ -520,7 +520,7 @@ try {
 
 ```ts
 const result = await client.delivery
-  .submitDelivery({ soapAction: SoapAction1AdobeCampaignClassicDeliveryApi.NmsDeliverySubmitDelivery })
+  .submitDelivery({ soapAction: SoapActionSubmitDelivery.NmsDeliverySubmitDelivery })
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
@@ -540,7 +540,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>soapAction</code> | <code>[SoapAction1AdobeCampaignClassicDeliveryApi](src/models/soap-action1-adobe-campaign-classic-delivery-api.ts)</code> | - |
+| <code>soapAction</code> | <code>[SoapActionSubmitDelivery](src/models/soap-action-submit-delivery.ts)</code> | - |
 
 </dd>
 </dl>
@@ -2130,9 +2130,7 @@ Pushes a batch of real-time events to the Message Center execution instance for 
 
 ```ts
 try {
-  await client.realTimeEvents.pushEvents({
-    soapAction: SoapAction1AdobeCampaignClassicRealTimeEventsApi.NmsBatchEventPushEvents,
-  });
+  await client.realTimeEvents.pushEvents({ soapAction: SoapActionPushEvents.NmsBatchEventPushEvents });
 } catch (err) {
   // TODO: Handle 'err' of type RealTimeEvents.PushEventsError, discriminated with 'err.payload.kind'
 }
@@ -2148,7 +2146,7 @@ try {
 
 ```ts
 const result = await client.realTimeEvents
-  .pushEvents({ soapAction: SoapAction1AdobeCampaignClassicRealTimeEventsApi.NmsBatchEventPushEvents })
+  .pushEvents({ soapAction: SoapActionPushEvents.NmsBatchEventPushEvents })
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
@@ -2168,7 +2166,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>soapAction</code> | <code>[SoapAction1AdobeCampaignClassicRealTimeEventsApi](src/models/soap-action1-adobe-campaign-classic-real-time-events-api.ts)</code> | - |
+| <code>soapAction</code> | <code>[SoapActionPushEvents](src/models/soap-action-push-events.ts)</code> | - |
 
 </dd>
 </dl>
@@ -2316,9 +2314,7 @@ Invalidates the current session and security tokens. SOAP Action: xtk:session#Lo
 
 ```ts
 try {
-  await client.sessionManagement.sessionLogout({
-    soapAction: SoapAction1AdobeCampaignClassicSessionManagementApi.XtkSessionLogout,
-  });
+  await client.sessionManagement.sessionLogout({ soapAction: SoapActionSessionLogout.XtkSessionLogout });
 } catch (err) {
   // TODO: Handle 'err' of type SessionManagement.SessionLogoutError, discriminated with 'err.payload.kind'
 }
@@ -2334,7 +2330,7 @@ try {
 
 ```ts
 const result = await client.sessionManagement
-  .sessionLogout({ soapAction: SoapAction1AdobeCampaignClassicSessionManagementApi.XtkSessionLogout })
+  .sessionLogout({ soapAction: SoapActionSessionLogout.XtkSessionLogout })
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
@@ -2354,7 +2350,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>soapAction</code> | <code>[SoapAction1AdobeCampaignClassicSessionManagementApi](src/models/soap-action1-adobe-campaign-classic-session-management-api.ts)</code> | - |
+| <code>soapAction</code> | <code>[SoapActionSessionLogout](src/models/soap-action-session-logout.ts)</code> | - |
 
 </dd>
 </dl>
@@ -2502,9 +2498,7 @@ Unsubscribes a recipient from an information service. SOAP Action: nms:subscript
 
 ```ts
 try {
-  await client.subscription.unsubscribe({
-    soapAction: SoapAction1AdobeCampaignClassicSubscriptionApi.NmsSubscriptionUnsubscribe,
-  });
+  await client.subscription.unsubscribe({ soapAction: SoapActionUnsubscribe.NmsSubscriptionUnsubscribe });
 } catch (err) {
   // TODO: Handle 'err' of type Subscription.UnsubscribeError, discriminated with 'err.payload.kind'
 }
@@ -2520,7 +2514,7 @@ try {
 
 ```ts
 const result = await client.subscription
-  .unsubscribe({ soapAction: SoapAction1AdobeCampaignClassicSubscriptionApi.NmsSubscriptionUnsubscribe })
+  .unsubscribe({ soapAction: SoapActionUnsubscribe.NmsSubscriptionUnsubscribe })
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
@@ -2540,7 +2534,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>soapAction</code> | <code>[SoapAction1AdobeCampaignClassicSubscriptionApi](src/models/soap-action1-adobe-campaign-classic-subscription-api.ts)</code> | - |
+| <code>soapAction</code> | <code>[SoapActionUnsubscribe](src/models/soap-action-unsubscribe.ts)</code> | - |
 
 </dd>
 </dl>
@@ -3002,7 +2996,7 @@ Sends an asynchronous signal event to a workflow, triggering a transition from a
 
 ```ts
 try {
-  await client.workflow.workflowPostEvent({ soapAction: SoapAction2.XtkWorkflowPostEvent });
+  await client.workflow.workflowPostEvent({ soapAction: SoapActionWorkflowPostEvent.XtkWorkflowPostEvent });
 } catch (err) {
   // TODO: Handle 'err' of type Workflow.WorkflowPostEventError, discriminated with 'err.payload.kind'
 }
@@ -3018,7 +3012,7 @@ try {
 
 ```ts
 const result = await client.workflow
-  .workflowPostEvent({ soapAction: SoapAction2.XtkWorkflowPostEvent })
+  .workflowPostEvent({ soapAction: SoapActionWorkflowPostEvent.XtkWorkflowPostEvent })
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
@@ -3038,7 +3032,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>soapAction</code> | <code>[SoapAction2](src/models/soap-action2.ts)</code> | - |
+| <code>soapAction</code> | <code>[SoapActionWorkflowPostEvent](src/models/soap-action-workflow-post-event.ts)</code> | - |
 
 </dd>
 </dl>
@@ -3182,9 +3176,7 @@ Stops a running workflow by its internal ID. SOAP Action: xtk:workflow#Stop
 
 ```ts
 try {
-  await client.workflow.workflowStop({
-    soapAction: SoapAction1AdobeCampaignClassicWorkflowApi.XtkWorkflowStop,
-  });
+  await client.workflow.workflowStop({ soapAction: SoapActionWorkflowStop.XtkWorkflowStop });
 } catch (err) {
   // TODO: Handle 'err' of type Workflow.WorkflowStopError, discriminated with 'err.payload.kind'
 }
@@ -3200,7 +3192,7 @@ try {
 
 ```ts
 const result = await client.workflow
-  .workflowStop({ soapAction: SoapAction1AdobeCampaignClassicWorkflowApi.XtkWorkflowStop })
+  .workflowStop({ soapAction: SoapActionWorkflowStop.XtkWorkflowStop })
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
@@ -3220,7 +3212,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>soapAction</code> | <code>[SoapAction1AdobeCampaignClassicWorkflowApi](src/models/soap-action1-adobe-campaign-classic-workflow-api.ts)</code> | - |
+| <code>soapAction</code> | <code>[SoapActionWorkflowStop](src/models/soap-action-workflow-stop.ts)</code> | - |
 
 </dd>
 </dl>

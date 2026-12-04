@@ -31,10 +31,13 @@ export { eventSchema, type Event } from "./models/event.js";
 export { fieldSchema, type Field } from "./models/field.js";
 export { filterSchema, type Filter } from "./models/filter.js";
 export { Gender, genderSchema } from "./models/gender.js";
-export { Gender1, gender1Schema } from "./models/gender1.js";
+export { GenderVariantEawgeq, genderVariantEawgeqSchema } from "./models/gender-variant-eawgeq.js";
 export { marketingHistorySchema, type MarketingHistory } from "./models/marketing-history.js";
 export { MessageType, messageTypeSchema } from "./models/message-type.js";
-export { MessageType1, messageType1Schema } from "./models/message-type1.js";
+export {
+  MessageTypeVariantIaecgi,
+  messageTypeVariantIaecgiSchema,
+} from "./models/message-type-variant-iaecgi.js";
 export { Method, methodSchema } from "./models/method.js";
 export { mirrorPageSchema, type MirrorPage } from "./models/mirror-page.js";
 export { nextSchema, type Next } from "./models/next.js";
@@ -77,28 +80,6 @@ export { Regulation, regulationSchema } from "./models/regulation.js";
 export { resourceMetadataSchema, type ResourceMetadata } from "./models/resource-metadata.js";
 export { rtEventSchema, type RtEvent } from "./models/rt-event.js";
 export { SoapAction, soapActionSchema } from "./models/soap-action.js";
-export { SoapAction1, soapAction1Schema } from "./models/soap-action1.js";
-export {
-  SoapAction1AdobeCampaignClassicDeliveryApi,
-  soapAction1AdobeCampaignClassicDeliveryApiSchema,
-} from "./models/soap-action1-adobe-campaign-classic-delivery-api.js";
-export {
-  SoapAction1AdobeCampaignClassicRealTimeEventsApi,
-  soapAction1AdobeCampaignClassicRealTimeEventsApiSchema,
-} from "./models/soap-action1-adobe-campaign-classic-real-time-events-api.js";
-export {
-  SoapAction1AdobeCampaignClassicSessionManagementApi,
-  soapAction1AdobeCampaignClassicSessionManagementApiSchema,
-} from "./models/soap-action1-adobe-campaign-classic-session-management-api.js";
-export {
-  SoapAction1AdobeCampaignClassicSubscriptionApi,
-  soapAction1AdobeCampaignClassicSubscriptionApiSchema,
-} from "./models/soap-action1-adobe-campaign-classic-subscription-api.js";
-export {
-  SoapAction1AdobeCampaignClassicWorkflowApi,
-  soapAction1AdobeCampaignClassicWorkflowApiSchema,
-} from "./models/soap-action1-adobe-campaign-classic-workflow-api.js";
-export { SoapAction2, soapAction2Schema } from "./models/soap-action2.js";
 export {
   SoapActionAdobeCampaignClassicDeliveryApi,
   soapActionAdobeCampaignClassicDeliveryApiSchema,
@@ -123,6 +104,25 @@ export {
   SoapActionAdobeCampaignClassicWorkflowApi,
   soapActionAdobeCampaignClassicWorkflowApiSchema,
 } from "./models/soap-action-adobe-campaign-classic-workflow-api.js";
+export { SoapActionPushEvents, soapActionPushEventsSchema } from "./models/soap-action-push-events.js";
+export {
+  SoapActionSessionLogout,
+  soapActionSessionLogoutSchema,
+} from "./models/soap-action-session-logout.js";
+export {
+  SoapActionSessionWriteCollection,
+  soapActionSessionWriteCollectionSchema,
+} from "./models/soap-action-session-write-collection.js";
+export {
+  SoapActionSubmitDelivery,
+  soapActionSubmitDeliverySchema,
+} from "./models/soap-action-submit-delivery.js";
+export { SoapActionUnsubscribe, soapActionUnsubscribeSchema } from "./models/soap-action-unsubscribe.js";
+export {
+  SoapActionWorkflowPostEvent,
+  soapActionWorkflowPostEventSchema,
+} from "./models/soap-action-workflow-post-event.js";
+export { SoapActionWorkflowStop, soapActionWorkflowStopSchema } from "./models/soap-action-workflow-stop.js";
 export { soapFaultSchema, type SoapFault } from "./models/soap-fault.js";
 export { soapFaultErrorSchema, type SoapFaultError } from "./models/soap-fault-error.js";
 export { serviceSchema, type Service } from "./models/service.js";
@@ -136,7 +136,10 @@ export { sessionInfoSchema, type SessionInfo } from "./models/session-info.js";
 export { sessionLogonRequestSchema, type SessionLogonRequest } from "./models/session-logon-request.js";
 export { sessionLogonResponseSchema, type SessionLogonResponse } from "./models/session-logon-response.js";
 export { Status, statusSchema } from "./models/status.js";
-export { Status1, status1Schema } from "./models/status1.js";
+export {
+  StatusTransactionalEventResponse,
+  statusTransactionalEventResponseSchema,
+} from "./models/status-transactional-event-response.js";
 export { subscriptionRequestSchema, type SubscriptionRequest } from "./models/subscription-request.js";
 export {
   subscriptionRequestAdobeCampaignStandardSubscriptionsApiSchema,

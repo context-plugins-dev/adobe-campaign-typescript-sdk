@@ -44,9 +44,9 @@ Accessor: `client.delivery` · Source: `src/resources/delivery.ts` · 2 operatio
 
 | Field | Channel | Wire | Type | Req |
 | --- | --- | --- | --- | --- |
-| `soapAction` | `header` | `SOAPAction` | `SoapAction1AdobeCampaignClassicDeliveryApi` | yes |
+| `soapAction` | `header` | `SOAPAction` | `SoapActionSubmitDelivery` | yes |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `SoapAction1AdobeCampaignClassicDeliveryApi` | `soapAction1AdobeCampaignClassicDeliveryApiSchema` | `src/models/soap-action1-adobe-campaign-classic-delivery-api.ts` |
+| `SoapActionSubmitDelivery` | `soapActionSubmitDeliverySchema` | `src/models/soap-action-submit-delivery.ts` |
 

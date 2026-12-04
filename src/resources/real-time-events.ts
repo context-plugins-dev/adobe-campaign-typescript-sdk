@@ -10,10 +10,7 @@ import {
   soapActionAdobeCampaignClassicRealTimeEventsApiSchema,
   type SoapActionAdobeCampaignClassicRealTimeEventsApi,
 } from "../models/soap-action-adobe-campaign-classic-real-time-events-api.js";
-import {
-  soapAction1AdobeCampaignClassicRealTimeEventsApiSchema,
-  type SoapAction1AdobeCampaignClassicRealTimeEventsApi,
-} from "../models/soap-action1-adobe-campaign-classic-real-time-events-api.js";
+import { soapActionPushEventsSchema, type SoapActionPushEvents } from "../models/soap-action-push-events.js";
 import type { Servers } from "../servers.js";
 
 /**
@@ -110,11 +107,7 @@ export class RealTimeEvents {
         pathParams: [],
         query: [],
         headers: [
-          {
-            name: "SOAPAction",
-            value: request.soapAction,
-            schema: soapAction1AdobeCampaignClassicRealTimeEventsApiSchema,
-          },
+          { name: "SOAPAction", value: request.soapAction, schema: soapActionPushEventsSchema },
           { name: "Idempotency-Key", value: uuid(), schema: s.string() },
         ],
         body: { kind: "empty" },
@@ -142,7 +135,7 @@ export namespace RealTimeEvents {
   }
 
   export type PushEventsRequestParams = {
-    soapAction: SoapAction1AdobeCampaignClassicRealTimeEventsApi;
+    soapAction: SoapActionPushEvents;
   };
 
   export class PushEventsError extends ApiError {

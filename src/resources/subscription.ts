@@ -11,9 +11,9 @@ import {
   type SoapActionAdobeCampaignClassicSubscriptionApi,
 } from "../models/soap-action-adobe-campaign-classic-subscription-api.js";
 import {
-  soapAction1AdobeCampaignClassicSubscriptionApiSchema,
-  type SoapAction1AdobeCampaignClassicSubscriptionApi,
-} from "../models/soap-action1-adobe-campaign-classic-subscription-api.js";
+  soapActionUnsubscribeSchema,
+  type SoapActionUnsubscribe,
+} from "../models/soap-action-unsubscribe.js";
 import type { Servers } from "../servers.js";
 
 /**
@@ -106,11 +106,7 @@ export class Subscription {
         pathParams: [],
         query: [],
         headers: [
-          {
-            name: "SOAPAction",
-            value: request.soapAction,
-            schema: soapAction1AdobeCampaignClassicSubscriptionApiSchema,
-          },
+          { name: "SOAPAction", value: request.soapAction, schema: soapActionUnsubscribeSchema },
           { name: "Idempotency-Key", value: uuid(), schema: s.string() },
         ],
         body: { kind: "empty" },
@@ -138,7 +134,7 @@ export namespace Subscription {
   }
 
   export type UnsubscribeRequest = {
-    soapAction: SoapAction1AdobeCampaignClassicSubscriptionApi;
+    soapAction: SoapActionUnsubscribe;
   };
 
   export class UnsubscribeError extends ApiError {

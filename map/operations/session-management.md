@@ -44,9 +44,9 @@ Accessor: `client.sessionManagement` · Source: `src/resources/session-managemen
 
 | Field | Channel | Wire | Type | Req |
 | --- | --- | --- | --- | --- |
-| `soapAction` | `header` | `SOAPAction` | `SoapAction1AdobeCampaignClassicSessionManagementApi` | yes |
+| `soapAction` | `header` | `SOAPAction` | `SoapActionSessionLogout` | yes |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `SoapAction1AdobeCampaignClassicSessionManagementApi` | `soapAction1AdobeCampaignClassicSessionManagementApiSchema` | `src/models/soap-action1-adobe-campaign-classic-session-management-api.ts` |
+| `SoapActionSessionLogout` | `soapActionSessionLogoutSchema` | `src/models/soap-action-session-logout.ts` |
 

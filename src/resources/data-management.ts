@@ -6,8 +6,11 @@ import type { RawClient } from "../core/raw-client.js";
 import type { ErrorDecoders } from "../core/response-decoder.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import {
+  soapActionSessionWriteCollectionSchema,
+  type SoapActionSessionWriteCollection,
+} from "../models/soap-action-session-write-collection.js";
 import { soapActionSchema, type SoapAction } from "../models/soap-action.js";
-import { soapAction1Schema, type SoapAction1 } from "../models/soap-action1.js";
 import type { Servers } from "../servers.js";
 
 /**
@@ -100,7 +103,7 @@ export class DataManagement {
         pathParams: [],
         query: [],
         headers: [
-          { name: "SOAPAction", value: request.soapAction, schema: soapAction1Schema },
+          { name: "SOAPAction", value: request.soapAction, schema: soapActionSessionWriteCollectionSchema },
           { name: "Idempotency-Key", value: uuid(), schema: s.string() },
         ],
         body: { kind: "empty" },
@@ -128,7 +131,7 @@ export namespace DataManagement {
   }
 
   export type SessionWriteCollectionRequest = {
-    soapAction: SoapAction1;
+    soapAction: SoapActionSessionWriteCollection;
   };
 
   export class SessionWriteCollectionError extends ApiError {

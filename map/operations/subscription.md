@@ -44,9 +44,9 @@ Accessor: `client.subscription` · Source: `src/resources/subscription.ts` · 2 
 
 | Field | Channel | Wire | Type | Req |
 | --- | --- | --- | --- | --- |
-| `soapAction` | `header` | `SOAPAction` | `SoapAction1AdobeCampaignClassicSubscriptionApi` | yes |
+| `soapAction` | `header` | `SOAPAction` | `SoapActionUnsubscribe` | yes |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `SoapAction1AdobeCampaignClassicSubscriptionApi` | `soapAction1AdobeCampaignClassicSubscriptionApiSchema` | `src/models/soap-action1-adobe-campaign-classic-subscription-api.ts` |
+| `SoapActionUnsubscribe` | `soapActionUnsubscribeSchema` | `src/models/soap-action-unsubscribe.ts` |
 

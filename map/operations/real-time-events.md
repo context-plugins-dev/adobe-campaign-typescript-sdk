@@ -44,9 +44,9 @@ Accessor: `client.realTimeEvents` · Source: `src/resources/real-time-events.ts`
 
 | Field | Channel | Wire | Type | Req |
 | --- | --- | --- | --- | --- |
-| `soapAction` | `header` | `SOAPAction` | `SoapAction1AdobeCampaignClassicRealTimeEventsApi` | yes |
+| `soapAction` | `header` | `SOAPAction` | `SoapActionPushEvents` | yes |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `SoapAction1AdobeCampaignClassicRealTimeEventsApi` | `soapAction1AdobeCampaignClassicRealTimeEventsApiSchema` | `src/models/soap-action1-adobe-campaign-classic-real-time-events-api.ts` |
+| `SoapActionPushEvents` | `soapActionPushEventsSchema` | `src/models/soap-action-push-events.ts` |
 

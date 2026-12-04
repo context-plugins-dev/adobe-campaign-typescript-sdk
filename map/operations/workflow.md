@@ -22,11 +22,11 @@ Accessor: `client.workflow` · Source: `src/resources/workflow.ts` · 3 operatio
 
 | Field | Channel | Wire | Type | Req |
 | --- | --- | --- | --- | --- |
-| `soapAction` | `header` | `SOAPAction` | `SoapAction2` | yes |
+| `soapAction` | `header` | `SOAPAction` | `SoapActionWorkflowPostEvent` | yes |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `SoapAction2` | `soapAction2Schema` | `src/models/soap-action2.ts` |
+| `SoapActionWorkflowPostEvent` | `soapActionWorkflowPostEventSchema` | `src/models/soap-action-workflow-post-event.ts` |
 
 ### workflowStart
 
@@ -66,9 +66,9 @@ Accessor: `client.workflow` · Source: `src/resources/workflow.ts` · 3 operatio
 
 | Field | Channel | Wire | Type | Req |
 | --- | --- | --- | --- | --- |
-| `soapAction` | `header` | `SOAPAction` | `SoapAction1AdobeCampaignClassicWorkflowApi` | yes |
+| `soapAction` | `header` | `SOAPAction` | `SoapActionWorkflowStop` | yes |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `SoapAction1AdobeCampaignClassicWorkflowApi` | `soapAction1AdobeCampaignClassicWorkflowApiSchema` | `src/models/soap-action1-adobe-campaign-classic-workflow-api.ts` |
+| `SoapActionWorkflowStop` | `soapActionWorkflowStopSchema` | `src/models/soap-action-workflow-stop.ts` |
 

@@ -11,10 +11,13 @@ import {
   type SoapActionAdobeCampaignClassicWorkflowApi,
 } from "../models/soap-action-adobe-campaign-classic-workflow-api.js";
 import {
-  soapAction1AdobeCampaignClassicWorkflowApiSchema,
-  type SoapAction1AdobeCampaignClassicWorkflowApi,
-} from "../models/soap-action1-adobe-campaign-classic-workflow-api.js";
-import { soapAction2Schema, type SoapAction2 } from "../models/soap-action2.js";
+  soapActionWorkflowPostEventSchema,
+  type SoapActionWorkflowPostEvent,
+} from "../models/soap-action-workflow-post-event.js";
+import {
+  soapActionWorkflowStopSchema,
+  type SoapActionWorkflowStop,
+} from "../models/soap-action-workflow-stop.js";
 import type { Servers } from "../servers.js";
 
 /**
@@ -63,7 +66,7 @@ export class Workflow {
         pathParams: [],
         query: [],
         headers: [
-          { name: "SOAPAction", value: request.soapAction, schema: soapAction2Schema },
+          { name: "SOAPAction", value: request.soapAction, schema: soapActionWorkflowPostEventSchema },
           { name: "Idempotency-Key", value: uuid(), schema: s.string() },
         ],
         body: { kind: "empty" },
@@ -152,11 +155,7 @@ export class Workflow {
         pathParams: [],
         query: [],
         headers: [
-          {
-            name: "SOAPAction",
-            value: request.soapAction,
-            schema: soapAction1AdobeCampaignClassicWorkflowApiSchema,
-          },
+          { name: "SOAPAction", value: request.soapAction, schema: soapActionWorkflowStopSchema },
           { name: "Idempotency-Key", value: uuid(), schema: s.string() },
         ],
         body: { kind: "empty" },
@@ -172,7 +171,7 @@ export class Workflow {
 
 export namespace Workflow {
   export type WorkflowPostEventRequestParams = {
-    soapAction: SoapAction2;
+    soapAction: SoapActionWorkflowPostEvent;
   };
 
   export class WorkflowPostEventError extends ApiError {
@@ -196,7 +195,7 @@ export namespace Workflow {
   }
 
   export type WorkflowStopRequest = {
-    soapAction: SoapAction1AdobeCampaignClassicWorkflowApi;
+    soapAction: SoapActionWorkflowStop;
   };
 
   export class WorkflowStopError extends ApiError {

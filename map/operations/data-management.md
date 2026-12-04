@@ -44,9 +44,9 @@ Accessor: `client.dataManagement` · Source: `src/resources/data-management.ts` 
 
 | Field | Channel | Wire | Type | Req |
 | --- | --- | --- | --- | --- |
-| `soapAction` | `header` | `SOAPAction` | `SoapAction1` | yes |
+| `soapAction` | `header` | `SOAPAction` | `SoapActionSessionWriteCollection` | yes |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `SoapAction1` | `soapAction1Schema` | `src/models/soap-action1.ts` |
+| `SoapActionSessionWriteCollection` | `soapActionSessionWriteCollectionSchema` | `src/models/soap-action-session-write-collection.ts` |
 

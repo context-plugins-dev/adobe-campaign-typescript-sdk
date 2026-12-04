@@ -1,6 +1,6 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { gender1Schema, type Gender1 } from "./gender1.js";
+import { genderVariantEawgeqSchema, type GenderVariantEawgeq } from "./gender-variant-eawgeq.js";
 
 export type ProfileUpdate = {
   email?: string;
@@ -9,7 +9,7 @@ export type ProfileUpdate = {
   phone?: string;
   mobilePhone?: string;
   birthDate?: string;
-  gender?: Gender1;
+  gender?: GenderVariantEawgeq;
   preferredLanguage?: string;
   blackList?: boolean;
   blackListEmail?: boolean;
@@ -25,7 +25,7 @@ const profileUpdateProperties: s.Shape<ProfileUpdate> = {
   phone: s.optional(s.string()),
   mobilePhone: s.optional(s.string()),
   birthDate: s.optional(s.dateOnly()),
-  gender: s.optional(s.lazy(() => gender1Schema)),
+  gender: s.optional(s.lazy(() => genderVariantEawgeqSchema)),
   preferredLanguage: s.optional(s.string()),
   blackList: s.optional(s.boolean()),
   blackListEmail: s.optional(s.boolean()),

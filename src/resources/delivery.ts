@@ -11,9 +11,9 @@ import {
   type SoapActionAdobeCampaignClassicDeliveryApi,
 } from "../models/soap-action-adobe-campaign-classic-delivery-api.js";
 import {
-  soapAction1AdobeCampaignClassicDeliveryApiSchema,
-  type SoapAction1AdobeCampaignClassicDeliveryApi,
-} from "../models/soap-action1-adobe-campaign-classic-delivery-api.js";
+  soapActionSubmitDeliverySchema,
+  type SoapActionSubmitDelivery,
+} from "../models/soap-action-submit-delivery.js";
 import type { Servers } from "../servers.js";
 
 /**
@@ -107,11 +107,7 @@ export class Delivery {
         pathParams: [],
         query: [],
         headers: [
-          {
-            name: "SOAPAction",
-            value: request.soapAction,
-            schema: soapAction1AdobeCampaignClassicDeliveryApiSchema,
-          },
+          { name: "SOAPAction", value: request.soapAction, schema: soapActionSubmitDeliverySchema },
           { name: "Idempotency-Key", value: uuid(), schema: s.string() },
         ],
         body: { kind: "empty" },
@@ -139,7 +135,7 @@ export namespace Delivery {
   }
 
   export type SubmitDeliveryRequest = {
-    soapAction: SoapAction1AdobeCampaignClassicDeliveryApi;
+    soapAction: SoapActionSubmitDelivery;
   };
 
   export class SubmitDeliveryError extends ApiError {

@@ -1,6 +1,9 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { status1Schema, type Status1 } from "./status1.js";
+import {
+  statusTransactionalEventResponseSchema,
+  type StatusTransactionalEventResponse,
+} from "./status-transactional-event-response.js";
 
 export type TransactionalEventResponse = {
   /** The PKEY of the created event. */
@@ -8,7 +11,7 @@ export type TransactionalEventResponse = {
   /** Unique identifier of the event. */
   eventId?: string;
   /** Initial status of the event. */
-  status?: Status1;
+  status?: StatusTransactionalEventResponse;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -18,7 +21,7 @@ export const transactionalEventResponseSchema: Schema<TransactionalEventResponse
     {
       pKey: s.optional(s.string()),
       eventId: s.optional(s.string()),
-      status: s.optional(s.lazy(() => status1Schema)),
+      status: s.optional(s.lazy(() => statusTransactionalEventResponseSchema)),
       _keysMap: {
         pKey: "PKey",
       },

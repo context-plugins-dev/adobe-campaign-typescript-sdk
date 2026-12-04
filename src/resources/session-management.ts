@@ -12,9 +12,9 @@ import {
   type SoapActionAdobeCampaignClassicSessionManagementApi,
 } from "../models/soap-action-adobe-campaign-classic-session-management-api.js";
 import {
-  soapAction1AdobeCampaignClassicSessionManagementApiSchema,
-  type SoapAction1AdobeCampaignClassicSessionManagementApi,
-} from "../models/soap-action1-adobe-campaign-classic-session-management-api.js";
+  soapActionSessionLogoutSchema,
+  type SoapActionSessionLogout,
+} from "../models/soap-action-session-logout.js";
 import type { Servers } from "../servers.js";
 
 /**
@@ -109,11 +109,7 @@ export class SessionManagement {
         pathParams: [],
         query: [],
         headers: [
-          {
-            name: "SOAPAction",
-            value: request.soapAction,
-            schema: soapAction1AdobeCampaignClassicSessionManagementApiSchema,
-          },
+          { name: "SOAPAction", value: request.soapAction, schema: soapActionSessionLogoutSchema },
           { name: "Idempotency-Key", value: uuid(), schema: s.string() },
         ],
         body: { kind: "empty" },
@@ -141,7 +137,7 @@ export namespace SessionManagement {
   }
 
   export type SessionLogoutRequest = {
-    soapAction: SoapAction1AdobeCampaignClassicSessionManagementApi;
+    soapAction: SoapActionSessionLogout;
   };
 
   export class SessionLogoutError extends ApiError {
